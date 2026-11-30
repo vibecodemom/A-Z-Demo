@@ -19,7 +19,7 @@ Changes to the app don't reach GitHub by themselves. After changing the app, upd
 | File or folder | What it is |
 |---|---|
 | `index.html` | The demo that GitHub Pages shows. Made by `build.py`, so don't edit it by hand. |
-| `build.py` | Makes `index.html` from the copy of the app. It swaps out family details, disconnects the Claude storage code, adds the pretend family and the Sunrise bounce opening screen, and stops without writing anything if a family detail is left. |
+| `build.py` | Makes `index.html` from the copy of the app. It swaps out family details, disconnects the Claude storage code, adds the pretend family, and stops without writing anything if a family detail is left. |
 | `demo-family.js` | The pretend family (Maya and Leo) and the demo welcome card. |
 | `app-files/` | Icons, home-screen settings and the offline file for the full app. The full app (empty, for real families) isn't published yet. |
 | `pixel-art/` | The 16x16 pixel pictures, drawn in Python. `python3 pixel-art/export_all.py` writes `pixel-art/pixel-art.js`, which replaces the "A-Z pixel pictures" section of the app in Claude. |

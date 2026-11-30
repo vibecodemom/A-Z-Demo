@@ -8,7 +8,7 @@ It never changes, uploads or publishes the artifact on claude.ai.
 Steps:
   1. Swap out family details with private/make_public.py (kept private because it lists them).
   2. Disconnect the Claude storage code, so the demo only ever saves in the visitor's browser.
-  3. Add the pretend family (demo-family.js), the demo wording, and the Sunrise bounce opening screen.
+  3. Add the pretend family (demo-family.js) and the demo wording.
   4. Stop, without writing anything, if any family detail or Claude storage code is left.
 
 If the artifact's code changed in a spot this script edits, it stops and names the spot.
@@ -98,31 +98,6 @@ rep('<div id="app"></div>', '<div id="app"></div><script>window.AZ_LS_KEY = "a-z
 rep('<meta name="claude:viewport-fit-sides" content="cover">',
     '<meta name="description" content="Zarya Daily: picture routines, timers, reminders, rewards and calm-down tools for kids and families. Demo with a pretend family.">',
     'the Claude page setting in the head')
-
-# ---------- 3b. Demo opening screen: Sunrise bounce ----------
-# Picked by the user on 2026-11-21 from the "Zarya Opening Screens" designs. The app in Claude still opens with
-# "Blue spin". If the app itself switches to this opening screen, remove this part.
-rep('<div id="splash" aria-hidden="true">',
-    '<div id="splash" aria-hidden="true"><div class="sr-disc"></div><div class="sr-rays">'
-    + ''.join(f'<b style="--k:{k}"></b>' for k in range(12)) + '</div>',
-    'the opening screen (splash)')
-SPLASH_RM = "@media (prefers-reduced-motion: reduce) { #splash .smark, #splash .sname, #splash .sname span, #splash .stag { animation: none !important; } }"
-rep(SPLASH_RM, SPLASH_RM + """
-/* Demo opening screen: Sunrise bounce. A sun rises, its rays turn, and the letters drop onto it and bounce. Same colors in light and dark. */
-#splash { background: #FFF3DE; color: #1E3FA8; overflow: hidden; }
-#splash .sr-disc { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -140px 0 0 -130px; border-radius: 50%; background: #FFC83D; box-shadow: 0 0 0 20px #FFE08A, 0 0 0 40px #FFEDBD; animation: srRise 1s cubic-bezier(.2,.8,.2,1) both; }
-#splash .sr-rays { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin-top: -10px; animation: srRaysIn .6s .8s ease-out both, srTurn 24s .8s linear infinite; }
-#splash .sr-rays b { position: absolute; left: -8px; top: -208px; width: 16px; height: 36px; border-radius: 8px; background: #FFB020; transform-origin: 8px 208px; transform: rotate(calc(var(--k) * 30deg)); }
-#splash .sname { position: relative; z-index: 3; margin-top: -20px; letter-spacing: .02em; text-shadow: 0 4px 0 rgba(30, 63, 168, .16); animation: none; }
-#splash .sname span { transform-origin: 50% 100%; animation: srDrop .95s calc(.55s + var(--i) * .08s) cubic-bezier(.3,.7,.4,1) both; }
-#splash .stag { position: relative; z-index: 3; color: #7A4A12; font-size: 17px; opacity: 1; animation: srFadeUp .6s 1.9s ease-out both; }
-@keyframes srRise { from { transform: translateY(380px) scale(.7); } to { transform: none; } }
-@keyframes srRaysIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes srTurn { to { rotate: 360deg; } }
-@keyframes srDrop { 0% { transform: translateY(-470px); opacity: 0; } 8% { opacity: 1; } 55% { transform: translateY(0) scale(1.2, .8); } 70% { transform: translateY(-26px) scale(.94, 1.06); } 85% { transform: translateY(0) scale(1.05, .95); } 100% { transform: none; opacity: 1; } }
-@keyframes srFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { #splash .sr-disc, #splash .sr-rays { animation: none !important; } }""",
-    'the opening screen styles (splash)')
 
 # ---------- 4. Checks ----------
 problems = [f'Claude storage code is still in the demo ({c})' for c in CLAUDE_CODE if c in s]
